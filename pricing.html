@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأسعار - فندق الكلاب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --bg-color: #f9f3e9;
+            --text-color: #2c1810;
+            --header-bg: #8b4513;
+            --card-bg: #ffffff;
+            --btn-bg: #ffa500;
+            --btn-hover: #ff8c00;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        body.dark-mode {
+            --bg-color: #1a1a1a;
+            --text-color: #ffffff;
+            --header-bg: #2c2c2c;
+            --card-bg: #333333;
+            --shadow: 0 4px 15px rgba(255,255,255,0.1);
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        body.font-small { font-size: 14px; }
+        body.font-medium { font-size: 16px; }
+        body.font-large { font-size: 18px; }
+        body.font-xlarge { font-size: 20px; }
+
+        .access-bar {
+            background: var(--header-bg);
+            padding: 10px 5%;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .access-controls {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .access-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+
+        .access-btn:hover {
+            background: var(--btn-bg);
+        }
+
+        header {
+            background: var(--header-bg);
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            font-size: 0.9rem;
+            background: #D4A574;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: #FFB347;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 60vh;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #8B5A2B;
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .page-title::after {
+            content: "🐾";
+            display: block;
+            font-size: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .price-card {
+            background: var(--card-bg);
+            padding: 40px 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .price-card:hover {
+            transform: translateY(-10px);
+            border-color: #ffa500;
+        }
+
+        .price-card.featured {
+            border: 2px solid #ffa500;
+            transform: scale(1.05);
+        }
+
+        .price-card.featured::before {
+            content: "⭐ الأكثر طلباً";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ffa500;
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .price-card h3 {
+            font-size: 1.8rem;
+            color: #8B5A2B;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            font-size: 3rem;
+            color: #ffa500;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+
+        .price-card ul {
+            list-style: none;
+            margin: 30px 0;
+            text-align: right;
+        }
+
+        .price-card li {
+            margin: 15px 0;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255,165,0,0.2);
+        }
+
+        .price-card li i {
+            color: #ffa500;
+            margin-left: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ffa500;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: #ff8c00;
+            transform: translateY(-3px);
+        }
+
+        .additional-services {
+            margin: 60px 0;
+        }
+
+        .additional-services h2 {
+            text-align: center;
+            color: #8B5A2B;
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .pricing-table {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .pricing-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            border-bottom: 1px solid rgba(255,165,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .pricing-row:hover {
+            background: rgba(255,165,0,0.1);
+        }
+
+        .pricing-row:last-child {
+            border-bottom: none;
+        }
+
+        .service-name {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .service-price {
+            font-size: 1.2rem;
+            color: #ffa500;
+            font-weight: bold;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #ffa500;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            box-shadow: var(--shadow);
+            z-index: 999;
+            font-size: 20px;
+        }
+
+        .scroll-top:hover {
+            transform: scale(1.1);
+            background: #ff8c00;
+        }
+
+        .scroll-top.show {
+            display: flex;
+        }
+
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #ffa500;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: none;
+            z-index: 2000;
+            text-align: center;
+        }
+
+        .popup.show {
+            display: block;
+            animation: popIn 0.3s;
+        }
+
+        @keyframes popIn {
+            from { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        footer {
+            background: #8B5A2B;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .access-bar { flex-direction: column; align-items: stretch; }
+            .access-controls { justify-content: center; }
+            header { flex-direction: column; text-align: center; gap: 1rem; }
+            nav ul { flex-wrap: wrap; justify-content: center; }
+            .page-title { font-size: 2rem; }
+            .price-card.featured { transform: scale(1); }
+            .pricing-row { flex-direction: column; text-align: center; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="access-bar">
+        <div class="access-controls">
+            <button class="access-btn" id="font-small"><i class="fas fa-font"></i> صغير</button>
+            <button class="access-btn" id="font-medium"><i class="fas fa-font"></i> متوسط</button>
+            <button class="access-btn" id="font-large"><i class="fas fa-font"></i> كبير</button>
+            <button class="access-btn" id="font-xlarge"><i class="fas fa-font"></i> كبير جداً</button>
+            <button class="access-btn" id="dark-mode"><i class="fas fa-moon"></i> ليلي</button>
+            <button class="access-btn screen-reader-btn"><i class="fas fa-volume-up"></i> اقرأ لي</button>
+            <button class="access-btn" id="stop-speech"><i class="fas fa-stop"></i> إيقاف</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">
+            🐾 فندق الكلاب
+            <span>لراحة وسعادة كلبك</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="services.html">الخدمات</a></li>
+                <li><a href="gallery.html">معرض الصور</a></li>
+                <li><a href="pricing.html" class="active">الأسعار</a></li>
+                <li><a href="booking.html">الحجز الآن</a></li>
+                <li><a href="about.html">معلومات عنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1 class="page-title">أسعارنا</h1>
+        
+        <div class="pricing-grid">
+            <div class="price-card" data-read="باقة كلب صغير: 25 دولار في اليوم">
+                <h3>🐕 كلب صغير</h3>
+                <div class="price">$25 <span>/ يوم</span></div>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> غرفة خاصة مكيفة</li>
+                    <li><i class="fas fa-check-circle"></i> 3 وجبات يومياً</li>
+                    <li><i class="fas fa-check-circle"></i> نزهتين في الحديقة</li>
+                    <li><i class="fas fa-check-circle"></i> متابعة بالكاميرات</li>
+                </ul>
+                <a href="booking.html" class="btn">احجز الآن</a>
+            </div>
+
+            <div class="price-card featured" data-read="باقة كلب متوسط: 35 دولار في اليوم">
+                <h3>🐕‍🦺 كلب متوسط</h3>
+                <div class="price">$35 <span>/ يوم</span></div>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> غرفة واسعة مكيفة</li>
+                    <li><i class="fas fa-check-circle"></i> 3 وجبات شهية</li>
+                    <li><i class="fas fa-check-circle"></i> 3 نزهات يومية</li>
+                    <li><i class="fas fa-check-circle"></i> متابعة 24/7</li>
+                    <li><i class="fas fa-check-circle"></i> جلسة تدريب مجانية</li>
+                </ul>
+                <a href="booking.html" class="btn">احجز الآن</a>
+            </div>
+
+            <div class="price-card" data-read="باقة كلب كبير: 45 دولار في اليوم">
+                <h3>🦮 كلب كبير</h3>
+                <div class="price">$45 <span>/ يوم</span></div>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> جناح فاخر</li>
+                    <li><i class="fas fa-check-circle"></i> 4 وجبات فاخرة</li>
+                    <li><i class="fas fa-check-circle"></i> نزهات مفتوحة</li>
+                    <li><i class="fas fa-check-circle"></i> متابعة خاصة</li>
+                    <li><i class="fas fa-check-circle"></i> تدريب يومي</li>
+                </ul>
+                <a href="booking.html" class="btn">احجز الآن</a>
+            </div>
+        </div>
+
+        <div class="additional-services">
+            <h2>خدمات إضافية</h2>
+            <div class="pricing-table">
+                <div class="pricing-row"><span class="service-name"><i class="fas fa-bath"></i> استحمام وتنظيف</span><span class="service-price">$20</span></div>
+                <div class="pricing-row"><span class="service-name"><i class="fas fa-cut"></i> حلاقة وتصفيف</span><span class="service-price">$35</span></div>
+                <div class="pricing-row"><span class="service-name"><i class="fas fa-dog"></i> نزهة إضافية</span><span class="service-price">$10</span></div>
+                <div class="pricing-row"><span class="service-name"><i class="fas fa-graduation-cap"></i> جلسة تدريب</span><span class="service-price">$30</span></div>
+                <div class="pricing-row"><span class="service-name"><i class="fas fa-stethoscope"></i> فحص بيطري</span><span class="service-price">$25</span></div>
+            </div>
+        </div>
+
+        <div class="additional-services">
+            <h2>باقات شهرية</h2>
+            <div class="pricing-table">
+                <div class="pricing-row"><span class="service-name"><i class="fas fa-calendar-alt"></i> 10 أيام</span><span class="service-price">$200</span></div>
+                <div class="pricing-row"><span class="service-name"><i class="fas fa-calendar-alt"></i> 20 يوم</span><span class="service-price">$380</span></div>
+                <div class="pricing-row"><span class="service-name"><i class="fas fa-calendar-alt"></i> شهر كامل</span><span class="service-price">$550</span></div>
+            </div>
+        </div>
+    </main>
+
+    <button class="scroll-top" id="scroll-top"><i class="fas fa-arrow-up"></i></button>
+    <div class="popup" id="popup"><p></p></div>
+
+    <footer><p>🐾 فندق الكلاب - حيث كلبك في أيد أمينة</p></footer>
+    <script src="accessibility.js"></script>
+</body>
+</html>

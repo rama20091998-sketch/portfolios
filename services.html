@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الخدمات - فندق الكلاب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        :root { --bg-color: #f9f3e9; --text-color: #2c1810; --header-bg: #8b4513; --card-bg: #ffffff; --btn-bg: #ffa500; --btn-hover: #ff8c00; --shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        body.dark-mode { --bg-color: #1a1a1a; --text-color: #ffffff; --header-bg: #2c2c2c; --card-bg: #333333; --shadow: 0 4px 15px rgba(255,255,255,0.1); }
+        body { background: var(--bg-color); color: var(--text-color); transition: all 0.3s ease; font-size: 16px; }
+        body.font-small { font-size: 14px; }
+        body.font-medium { font-size: 16px; }
+        body.font-large { font-size: 18px; }
+        body.font-xlarge { font-size: 20px; }
+        .access-bar { background: var(--header-bg); padding: 10px 5%; display: flex; gap: 15px; flex-wrap: wrap; justify-content: flex-end; align-items: center; position: sticky; top: 0; z-index: 1000; }
+        .access-controls { display: flex; gap: 5px; flex-wrap: wrap; }
+        .access-btn { background: rgba(255,255,255,0.2); color: white; border: 1px solid white; padding: 8px 12px; border-radius: 5px; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 5px; transition: all 0.3s; }
+        .access-btn:hover { background: var(--btn-bg); }
+        header { background: var(--header-bg); color: white; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo { font-size: 1.8rem; font-weight: bold; display: flex; align-items: center; gap: 0.5rem; }
+        .logo span { font-size: 0.9rem; background: #D4A574; padding: 0.3rem 1rem; border-radius: 20px; }
+        nav ul { display: flex; list-style: none; gap: 1.5rem; }
+        nav a { color: white; text-decoration: none; padding: 0.5rem 1rem; border-radius: 5px; transition: all 0.3s; }
+        nav a:hover, nav a.active { background: #FFB347; }
+        main { max-width: 1200px; margin: 0 auto; padding: 20px; min-height: 60vh; }
+        .page-title { text-align: center; font-size: 2.5rem; color: #8B5A2B; margin: 3rem 0; position: relative; }
+        .page-title::after { content: "🐾"; display: block; font-size: 2rem; margin-top: 0.5rem; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin: 40px 0; }
+        .service-card { background: var(--card-bg); padding: 30px; border-radius: 15px; text-align: center; box-shadow: var(--shadow); cursor: pointer; transition: all 0.3s; }
+        .service-card:hover { transform: translateY(-8px); box-shadow: 0 10px 25px rgba(255,165,0,0.3); }
+        .service-card i { font-size: 3em; color: #ffa500; margin-bottom: 15px; }
+        .service-card h3 { margin-bottom: 10px; color: #8B5A2B; }
+        .scroll-top { position: fixed; bottom: 20px; right: 20px; background: #ffa500; color: white; width: 45px; height: 45px; border-radius: 50%; display: none; align-items: center; justify-content: center; cursor: pointer; border: none; box-shadow: var(--shadow); z-index: 999; font-size: 20px; }
+        .scroll-top:hover { transform: scale(1.1); background: #ff8c00; }
+        .scroll-top.show { display: flex; }
+        .popup { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #ffa500; color: white; padding: 15px 30px; border-radius: 50px; display: none; z-index: 2000; text-align: center; }
+        .popup.show { display: block; animation: popIn 0.3s; }
+        @keyframes popIn { from { transform: translate(-50%, -50%) scale(0); opacity: 0; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
+        footer { background: #8B5A2B; color: white; text-align: center; padding: 1.5rem; margin-top: 4rem; }
+        @media (max-width: 768px) { .access-bar { flex-direction: column; align-items: stretch; } .access-controls { justify-content: center; } header { flex-direction: column; text-align: center; gap: 1rem; } nav ul { flex-wrap: wrap; justify-content: center; } .page-title { font-size: 2rem; } }
+    </style>
+</head>
+<body>
+    <div class="access-bar">
+        <div class="access-controls">
+            <button class="access-btn" id="font-small"><i class="fas fa-font"></i> صغير</button>
+            <button class="access-btn" id="font-medium"><i class="fas fa-font"></i> متوسط</button>
+            <button class="access-btn" id="font-large"><i class="fas fa-font"></i> كبير</button>
+            <button class="access-btn" id="font-xlarge"><i class="fas fa-font"></i> كبير جداً</button>
+            <button class="access-btn" id="dark-mode"><i class="fas fa-moon"></i> ليلي</button>
+            <button class="access-btn screen-reader-btn"><i class="fas fa-volume-up"></i> اقرأ لي</button>
+            <button class="access-btn" id="stop-speech"><i class="fas fa-stop"></i> إيقاف</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">🐾 فندق الكلاب <span>لراحة وسعادة كلبك</span></div>
+        <nav>
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="services.html" class="active">الخدمات</a></li>
+                <li><a href="gallery.html">معرض الصور</a></li>
+                <li><a href="pricing.html">الأسعار</a></li>
+                <li><a href="booking.html">الحجز الآن</a></li>
+                <li><a href="about.html">معلومات عنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1 class="page-title">خدماتنا المميزة</h1>
+        <div class="services-grid">
+            <div class="service-card" data-read="إقامة فاخرة: غرف مكيفة مع أسرّة مريحة"><i class="fas fa-bed"></i><h3>إقامة فاخرة</h3><p>غرف مكيفة مع أسرّة مريحة</p></div>
+            <div class="service-card" data-read="طعام صحي: وجبات متوازنة حسب الطلب"><i class="fas fa-utensils"></i><h3>طعام صحي</h3><p>وجبات متوازنة حسب الطلب</p></div>
+            <div class="service-card" data-read="استحمام وتنظيف: حمام دافئ وقص أظافر"><i class="fas fa-bath"></i><h3>استحمام وتنظيف</h3><p>حمام دافئ وقص أظافر</p></div>
+            <div class="service-card" data-read="حلاقة وتصفيف: تصفيف الشعر بأحدث الصيحات"><i class="fas fa-cut"></i><h3>حلاقة وتصفيف</h3><p>تصفيف الشعر بأحدث الصيحات</p></div>
+            <div class="service-card" data-read="نزهات يومية: 3 نزهات في الحديقة"><i class="fas fa-dog"></i><h3>نزهات يومية</h3><p>3 نزهات في الحديقة</p></div>
+            <div class="service-card" data-read="تدريب سلوكي: جلسات مع مدربين متخصصين"><i class="fas fa-graduation-cap"></i><h3>تدريب سلوكي</h3><p>جلسات مع مدربين متخصصين</p></div>
+            <div class="service-card" data-read="رعاية بيطرية: طبيب متاح 24 ساعة"><i class="fas fa-stethoscope"></i><h3>رعاية بيطرية</h3><p>طبيب متاح 24 ساعة</p></div>
+            <div class="service-card" data-read="خدمة التوصيل: نوصل ونستلم من البيت"><i class="fas fa-car"></i><h3>خدمة التوصيل</h3><p>نوصل ونستلم من البيت</p></div>
+        </div>
+    </main>
+
+    <button class="scroll-top" id="scroll-top"><i class="fas fa-arrow-up"></i></button>
+    <div class="popup" id="popup"><p></p></div>
+    <footer><p>🐾 فندق الكلاب - حيث كلبك في أيد أمينة</p></footer>
+    <script src="accessibility.js"></script>
+</body>
+</html>

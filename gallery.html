@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معرض الصور - فندق الكلاب</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+
+:root{
+--bg-color:#f9f3e9;
+--text-color:#2c1810;
+--header-bg:#8b4513;
+--card-bg:#ffffff;
+--btn-bg:#ffa500;
+--btn-hover:#ff8c00;
+--shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+
+body.dark-mode{
+--bg-color:#1a1a1a;
+--text-color:#ffffff;
+--header-bg:#2c2c2c;
+--card-bg:#333333;
+--shadow:0 4px 15px rgba(255,255,255,0.1);
+}
+
+body{
+background:var(--bg-color);
+color:var(--text-color);
+transition:all .3s ease;
+font-size:16px;
+}
+
+body.font-small{font-size:14px;}
+body.font-medium{font-size:16px;}
+body.font-large{font-size:18px;}
+body.font-xlarge{font-size:20px;}
+
+.access-bar{
+background:var(--header-bg);
+padding:10px 5%;
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+justify-content:flex-end;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.access-controls{
+display:flex;
+gap:5px;
+flex-wrap:wrap;
+}
+
+.access-btn{
+background:rgba(255,255,255,0.2);
+color:white;
+border:1px solid white;
+padding:8px 12px;
+border-radius:5px;
+cursor:pointer;
+font-size:13px;
+display:inline-flex;
+align-items:center;
+gap:5px;
+transition:.3s;
+}
+
+.access-btn:hover{
+background:var(--btn-bg);
+}
+
+header{
+background:var(--header-bg);
+color:white;
+padding:15px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.logo{
+font-size:1.8rem;
+font-weight:bold;
+display:flex;
+align-items:center;
+gap:.5rem;
+}
+
+.logo span{
+font-size:.9rem;
+background:#D4A574;
+padding:.3rem 1rem;
+border-radius:20px;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:1.5rem;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+padding:.5rem 1rem;
+border-radius:5px;
+transition:.3s;
+}
+
+nav a:hover,
+nav a.active{
+background:#FFB347;
+}
+
+.page-title{
+text-align:center;
+font-size:2.5rem;
+color:#8B5A2B;
+margin:3rem 0;
+}
+
+.gallery-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:1.5rem;
+max-width:1400px;
+margin:2rem auto;
+padding:0 2rem;
+}
+
+.gallery-item{
+position:relative;
+border-radius:15px;
+overflow:hidden;
+height:280px;
+box-shadow:0 10px 20px rgba(0,0,0,.2);
+cursor:pointer;
+transition:.3s;
+}
+
+.gallery-item:hover{
+transform:translateY(-8px);
+box-shadow:0 15px 30px rgba(255,165,0,.4);
+}
+
+.gallery-item img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.6s;
+}
+
+.gallery-item:hover img{
+transform:scale(1.15);
+}
+
+.gallery-caption{
+position:absolute;
+bottom:0;
+left:0;
+right:0;
+background:linear-gradient(to top,rgba(0,0,0,.9),transparent);
+color:white;
+padding:1rem;
+text-align:center;
+font-size:1.1rem;
+transform:translateY(100%);
+transition:.4s;
+}
+
+.gallery-item:hover .gallery-caption{
+transform:translateY(0);
+}
+
+.scroll-top{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#ffa500;
+color:white;
+width:45px;
+height:45px;
+border-radius:50%;
+display:none;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+border:none;
+box-shadow:var(--shadow);
+z-index:999;
+font-size:20px;
+}
+
+.scroll-top:hover{
+transform:scale(1.1);
+background:#ff8c00;
+}
+
+.scroll-top.show{
+display:flex;
+}
+
+footer{
+background:#8B5A2B;
+color:white;
+text-align:center;
+padding:1.5rem;
+margin-top:4rem;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="access-bar">
+<div class="access-controls">
+
+<button class="access-btn" id="font-small"><i class="fas fa-font"></i> صغير</button>
+<button class="access-btn" id="font-medium"><i class="fas fa-font"></i> متوسط</button>
+<button class="access-btn" id="font-large"><i class="fas fa-font"></i> كبير</button>
+<button class="access-btn" id="font-xlarge"><i class="fas fa-font"></i> كبير جداً</button>
+
+<button class="access-btn" id="dark-mode"><i class="fas fa-moon"></i> ليلي</button>
+
+</div>
+</div>
+
+<header>
+
+<div class="logo">
+🐾 فندق الكلاب
+<span>لراحة وسعادة كلبك</span>
+</div>
+
+<nav>
+<ul>
+
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="services.html">الخدمات</a></li>
+<li><a href="gallery.html" class="active">معرض الصور</a></li>
+<li><a href="pricing.html">الأسعار</a></li>
+<li><a href="booking.html">الحجز الآن</a></li>
+<li><a href="reviews.html">التقييمات</a></li>
+<li><a href="about.html">معلومات عنا</a></li>
+
+</ul>
+</nav>
+
+</header>
+
+<h1 class="page-title">لحظات سعيدة من ضيوفنا</h1>
+
+<div class="gallery-grid">
+
+<div class="gallery-item">
+<img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=600&auto=format" alt="كلب">
+<div class="gallery-caption">ماكس - لابرادور</div>
+</div>
+
+<div class="gallery-item">
+<img src="https://images.unsplash.com/photo-1591769225440-811ad7d6eab3?w=600&auto=format" alt="كلب">
+<div class="gallery-caption">بيلا - جولدن</div>
+</div>
+
+<div class="gallery-item">
+<img src="https://images.unsplash.com/photo-1517423440428-a5a00ad493e8?w=600&auto=format" alt="كلب">
+<div class="gallery-caption">روكي - يلعب</div>
+</div>
+
+<div class="gallery-item">
+<img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=600&auto=format" alt="كلب">
+<div class="gallery-caption">أصدقاء جدد</div>
+</div>
+
+<div class="gallery-item">
+<img src="https://images.unsplash.com/photo-1558947530-cbcf6e9aeeae?w=600&auto=format" alt="كلب">
+<div class="gallery-caption">زيوس - يركض</div>
+</div>
+
+<div class="gallery-item">
+<img src="https://images.unsplash.com/photo-1591946614720-90a587da4a36?w=600&auto=format" alt="كلب">
+<div class="gallery-caption">كوكو - بودل</div>
+</div>
+
+</div>
+
+<button class="scroll-top" id="scroll-top">
+<i class="fas fa-arrow-up"></i>
+</button>
+
+<footer>
+🐾 فندق الكلاب - حيث كلبك في أيد أمينة
+</footer>
+
+<script>
+
+// التحقق من الوضع الليلي المحفوظ عند تحميل الصفحة
+if (localStorage.getItem('darkMode') === 'true') {
+    document.body.classList.add('dark-mode');
+    document.getElementById('dark-mode').innerHTML = '<i class="fas fa-sun"></i> نهاري';
+}
+
+// أزرار حجم الخط
+document.getElementById("font-small").onclick = function() {
+    document.body.className = "font-small";
+    localStorage.setItem('fontSize', 'small');
+}
+
+document.getElementById("font-medium").onclick = function() {
+    document.body.className = "font-medium";
+    localStorage.setItem('fontSize', 'medium');
+}
+
+document.getElementById("font-large").onclick = function() {
+    document.body.className = "font-large";
+    localStorage.setItem('fontSize', 'large');
+}
+
+document.getElementById("font-xlarge").onclick = function() {
+    document.body.className = "font-xlarge";
+    localStorage.setItem('fontSize', 'xlarge');
+}
+
+// الوضع الليلي - يحفظ الحالة في localStorage
+document.getElementById("dark-mode").onclick = function() {
+    document.body.classList.toggle("dark-mode");
+    
+    // حفظ الحالة في localStorage
+    const isDarkMode = document.body.classList.contains('dark-mode');
+    localStorage.setItem('darkMode', isDarkMode);
+    
+    // تغيير نص الزر
+    if (isDarkMode) {
+        this.innerHTML = '<i class="fas fa-sun"></i> نهاري';
+    } else {
+        this.innerHTML = '<i class="fas fa-moon"></i> ليلي';
+    }
+}
+
+// تطبيق حجم الخط المحفوظ عند تحميل الصفحة
+const savedFontSize = localStorage.getItem('fontSize');
+if (savedFontSize) {
+    document.body.className = savedFontSize;
+}
+
+// زر العودة للأعلى
+const scrollBtn = document.getElementById("scroll-top");
+
+window.onscroll = function() {
+    if (window.scrollY > 300) {
+        scrollBtn.classList.add("show");
+    } else {
+        scrollBtn.classList.remove("show");
+    }
+}
+
+scrollBtn.onclick = function() {
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+</script>
+
+</body>
+</html>

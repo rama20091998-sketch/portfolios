@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الحجز - فندق الكلاب</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --bg-color: #f9f3e9;
+            --text-color: #2c1810;
+            --header-bg: #8b4513;
+            --card-bg: #ffffff;
+            --btn-bg: #ffa500;
+            --btn-hover: #ff8c00;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        body.dark-mode {
+            --bg-color: #1a1a1a;
+            --text-color: #ffffff;
+            --header-bg: #2c2c2c;
+            --card-bg: #333333;
+            --shadow: 0 4px 15px rgba(255,255,255,0.1);
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        body.font-small { font-size: 14px; }
+        body.font-medium { font-size: 16px; }
+        body.font-large { font-size: 18px; }
+        body.font-xlarge { font-size: 20px; }
+
+        .access-bar {
+            background: var(--header-bg);
+            padding: 10px 5%;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .access-controls {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .access-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+
+        .access-btn:hover {
+            background: var(--btn-bg);
+        }
+
+        header {
+            background: var(--header-bg);
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            font-size: 0.9rem;
+            background: #D4A574;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            background: #FFB347;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 60vh;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #8B5A2B;
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .page-title::after {
+            content: "🐾";
+            display: block;
+            font-size: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        .booking-form {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin: 40px 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffa500;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #ffa500;
+            outline: none;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: #ffa500;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background: #ff8c00;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255,165,0,0.3);
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #ffa500;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            box-shadow: var(--shadow);
+            z-index: 999;
+            font-size: 20px;
+        }
+
+        .scroll-top:hover {
+            transform: scale(1.1);
+            background: #ff8c00;
+        }
+
+        .scroll-top.show {
+            display: flex;
+        }
+
+        .popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #ffa500;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: none;
+            z-index: 2000;
+            text-align: center;
+        }
+
+        .popup.show {
+            display: block;
+            animation: popIn 0.3s;
+        }
+
+        @keyframes popIn {
+            from { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        footer {
+            background: #8B5A2B;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .access-bar { flex-direction: column; align-items: stretch; }
+            .access-controls { justify-content: center; }
+            header { flex-direction: column; text-align: center; gap: 1rem; }
+            nav ul { flex-wrap: wrap; justify-content: center; }
+            .page-title { font-size: 2rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .booking-form { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="access-bar">
+        <div class="access-controls">
+            <button class="access-btn" id="font-small"><i class="fas fa-font"></i> صغير</button>
+            <button class="access-btn" id="font-medium"><i class="fas fa-font"></i> متوسط</button>
+            <button class="access-btn" id="font-large"><i class="fas fa-font"></i> كبير</button>
+            <button class="access-btn" id="font-xlarge"><i class="fas fa-font"></i> كبير جداً</button>
+            <button class="access-btn" id="dark-mode"><i class="fas fa-moon"></i> ليلي</button>
+            <button class="access-btn screen-reader-btn"><i class="fas fa-volume-up"></i> اقرأ لي</button>
+            <button class="access-btn" id="stop-speech"><i class="fas fa-stop"></i> إيقاف</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">
+            🐾 فندق الكلاب
+            <span>لراحة وسعادة كلبك</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="services.html">الخدمات</a></li>
+                <li><a href="gallery.html">معرض الصور</a></li>
+                <li><a href="pricing.html">الأسعار</a></li>
+                <li><a href="booking.html" class="active">الحجز الآن</a></li>
+                <li><a href="about.html">معلومات عنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1 class="page-title">احجز مكان لكلبك</h1>
+        
+        <form class="booking-form" id="bookingForm">
+            <div class="form-group">
+                <label for="fullName">الاسم الكامل</label>
+                <input type="text" id="fullName" placeholder="أدخل اسمك" required data-read="حقل الاسم الكامل">
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">رقم الهاتف</label>
+                <input type="tel" id="phone" placeholder="05X XXX XXXX" required data-read="حقل رقم الهاتف">
+            </div>
+            
+            <div class="form-group">
+                <label for="dogName">اسم الكلب</label>
+                <input type="text" id="dogName" placeholder="اسم كلبك" required data-read="حقل اسم الكلب">
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="checkin">تاريخ الوصول</label>
+                    <input type="date" id="checkin" required data-read="تاريخ الوصول">
+                </div>
+                <div class="form-group">
+                    <label for="checkout">تاريخ المغادرة</label>
+                    <input type="date" id="checkout" required data-read="تاريخ المغادرة">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="serviceType">نوع الخدمة</label>
+                <select id="serviceType" data-read="اختر نوع الخدمة">
+                    <option value="full">إقامة كاملة</option>
+                    <option value="day">رعاية يومية</option>
+                    <option value="grooming">حلاقة واستحمام</option>
+                    <option value="training">تدريب</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="notes">ملاحظات إضافية</label>
+                <textarea id="notes" placeholder="حساسية، أدوية، احتياجات خاصة..." data-read="حقل الملاحظات"></textarea>
+            </div>
+            
+            <button type="submit" class="btn" data-read="اضغط لإرسال الحجز">إرسال الحجز</button>
+        </form>
+    </main>
+
+    <button class="scroll-top" id="scroll-top"><i class="fas fa-arrow-up"></i></button>
+    <div class="popup" id="popup"><p></p></div>
+
+    <footer><p>🐾 فندق الكلاب - حيث كلبك في أيد أمينة</p></footer>
+    <script src="accessibility.js"></script>
+</body>
+</html>
